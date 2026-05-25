@@ -1,7 +1,7 @@
 # PROGRESS.md
 
 ## Current phase
-Phase 4 — Development-grid main figure set complete. Full sweep not run; checkpoint required before full sweep.
+Phase 5 — Development-grid overlap analysis complete. Full sweep not run; checkpoint required before full sweep.
 
 ## What has passed
 - Phase 0 scaffold remains complete.
@@ -62,12 +62,48 @@ Phase 4 — Development-grid main figure set complete. Full sweep not run; check
   `python scripts/stage4_main_figure.py`
 - Regression tests passed:
   `python -m unittest tests.test_stage2_ou_engine tests.test_stage1_three_node_check`
+- Implemented Phase 5 approximate blanket / overlap analysis from saved dev-sweep
+  outputs only.
+- Predeclared Phase 5 candidate-window rule:
+  all contiguous middle blanket blocks of width 1 or 2 with nonempty left `mu`
+  and right `eta` blocks.
+- Phase 5 definitions used unchanged from `task.md`:
+  - `BI(mu, eta | b) = ||Q_mu,eta||_F^2`
+  - `nBI(mu, eta | b) = ||R_mu,eta||_F^2 / (|mu||eta|)`
+  - `Overlap(alpha,tau) = (1/n) sum_j 1[m_j(alpha,tau) >= 2]`
+- Saved Phase 5 outputs:
+  - `results/data/stage5_dev_nbi_windows.csv`
+  - `results/data/stage5_dev_overlap_by_threshold.csv`
+  - `results/data/stage5_dev_multi_membership_counts.csv`
+  - `results/data/stage5_overlap_analysis_data.npz`
+  - `results/data/stage5_overlap_analysis_metadata.json`
+  - `results/figures/stage5_dev_nbi_heatmap.png`
+  - `results/figures/stage5_dev_nbi_heatmap.pdf`
+  - `results/figures/stage5_dev_overlap_threshold_stability.png`
+  - `results/figures/stage5_dev_overlap_threshold_stability.pdf`
+  - `results/figures/stage5_dev_overlap_vs_scur.png`
+  - `results/figures/stage5_dev_overlap_vs_scur.pdf`
+- Phase 5 diagnostics:
+  - `alpha=1`: mean `nBI=4.85766184322e-05`,
+    max `nBI=0.000126389416377`, mean overlap across thresholds `0.775`,
+    `S_cur=0.0717906311866`
+  - `alpha=5`: mean `nBI=0.000338119090699`,
+    max `nBI=0.00259403383375`, mean overlap across thresholds `0.875`,
+    `S_cur=0.36379528672`
+  - `alpha=20`: mean `nBI=0.00153865287818`,
+    max `nBI=0.0111567703509`, mean overlap across thresholds `0.9`,
+    `S_cur=1.61158283567`
+- Phase 5 outcome classification: strong development-grid overlap evidence.
+- Verification passed:
+  `python -m unittest tests.test_stage5_overlap_analysis tests.test_stage2_ou_engine tests.test_stage1_three_node_check`
+- Phase 5 script passed:
+  `python scripts/stage5_overlap_analysis.py`
 
 ## Current blocker
-No technical blocker for the development-grid Phase 4 figure set. The full Phase 3 sweep has not been run and still requires a checkpoint before execution.
+No technical blocker for the development-grid Phase 5 analysis. The full Phase 3 sweep has not been run and still requires a checkpoint before execution.
 
 ## Exact next action
-Wait for human review. Before running the full Phase 3 sweep, issue a checkpoint request with the development-sweep diagnostics and wait for explicit human go-ahead. Do not start Phase 5 until the supervisor decides whether the development-grid figure is sufficient or whether a full-sweep figure is required.
+Wait for human review. Before running the full Phase 3 sweep, issue a checkpoint request with the development-sweep diagnostics and wait for explicit human go-ahead. Do not start Phase 6 unless the supervisor explicitly chooses to continue with dev-grid controls or approves the full-sweep path first.
 
 ## Supervisor notes
-The full Phase 3 sweep was not run. The Phase 4 figure set is explicitly a development-grid figure produced at human request; this deviation is recorded in `DEVIATIONS.md`. The thresholded graph panel is secondary to the continuous metrics `S_stat` and `S_cur`. Thresholded nonlocal edge counts are defined in metadata as unique unordered pairs with `|i-j|>1` and `|R_ij|>tau`.
+The full Phase 3 sweep was not run. The Phase 4 figure set and Phase 5 overlap analysis are explicitly development-grid outputs produced at human request; both deviations are recorded in `DEVIATIONS.md`. The Phase 5 positive classification should be interpreted as dev-grid evidence only.

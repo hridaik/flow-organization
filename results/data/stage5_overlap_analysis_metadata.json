@@ -1,0 +1,40 @@
+{
+  "phase": "Phase 5 approximate blanket / overlap analysis",
+  "source_arrays": "results/data/stage3_dev_sweep_arrays.npz",
+  "model_or_grid_changed": false,
+  "uses_saved_dev_sweep_only": true,
+  "grid": {
+    "n": [
+      8
+    ],
+    "g": [
+      1.0
+    ],
+    "alpha": [
+      1.0,
+      5.0,
+      20.0
+    ]
+  },
+  "threshold_grid": [
+    0.02,
+    0.04,
+    0.06,
+    0.08,
+    0.1
+  ],
+  "blanket_window_rule": "all contiguous middle blanket blocks of width 1 or 2 with nonempty left mu and right eta blocks",
+  "normalization": "nBI = ||R_mu,eta||_F^2 / (|mu| |eta|)",
+  "overlap_definition": "Overlap(alpha,tau) = n^{-1} sum_j 1[# {i: j in N_i(alpha,tau)} >= 2]",
+  "classification_rule": "strong if mean nBI increases monotonically, mean overlap is nondecreasing, final mean nBI is at least twice initial mean nBI, and overlap increases at final alpha for at least three thresholds; weak if mean nBI increases and either the twofold nBI change or stable overlap change holds; negative otherwise",
+  "classification": "strong",
+  "outputs": {
+    "nbi_csv": "results/data/stage5_dev_nbi_windows.csv",
+    "overlap_csv": "results/data/stage5_dev_overlap_by_threshold.csv",
+    "multi_membership_csv": "results/data/stage5_dev_multi_membership_counts.csv",
+    "source_npz": "results/data/stage5_overlap_analysis_data.npz",
+    "nbi_heatmap_png": "results/figures/stage5_dev_nbi_heatmap.png",
+    "overlap_stability_png": "results/figures/stage5_dev_overlap_threshold_stability.png",
+    "scur_comparison_png": "results/figures/stage5_dev_overlap_vs_scur.png"
+  }
+}
