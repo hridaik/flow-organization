@@ -1,7 +1,7 @@
 # PROGRESS.md
 
 ## Current phase
-Phase 5 — Development-grid overlap analysis complete. Full sweep not run; checkpoint required before full sweep.
+Phase 6 — Development-grid nulls and finite-sample controls complete. Full sweep not run; checkpoint required before full sweep.
 
 ## What has passed
 - Phase 0 scaffold remains complete.
@@ -98,12 +98,50 @@ Phase 5 — Development-grid overlap analysis complete. Full sweep not run; chec
   `python -m unittest tests.test_stage5_overlap_analysis tests.test_stage2_ou_engine tests.test_stage1_three_node_check`
 - Phase 5 script passed:
   `python scripts/stage5_overlap_analysis.py`
+- Implemented Phase 6 reversible/null, threshold-stability, and finite-sample
+  checks using the saved development-grid outputs only.
+- Fixed Phase 6 settings used exactly as checkpoint-approved:
+  `h=0.25`, `dt=0.01`, burn-in `2000` steps, sample lengths
+  `{2000,10000,50000}`, seeds `{0,1,2}`, and alphas `{1,5,20}`.
+- Reversible symmetric OU control passed:
+  - `||Omega||_F = 3.913795364775038e-15`
+  - `||Q + A_rev||_F = 3.913795364775038e-15`
+  - Lyapunov residual Frobenius norm `6.702317883025072e-15`
+- Threshold-stability verification used saved Phase 5 overlap outputs and the
+  unchanged threshold grid `{0.02,0.04,0.06,0.08,0.10}`.
+  Final-minus-initial overlap was positive at every threshold:
+  `[0.125, 0.125, 0.125, 0.125, 0.125]`.
+- Finite-sample median relative errors improved from `2000` to `50000` sample
+  steps for every dev-grid alpha:
+  - `alpha=1`: `Q 1.02453073072 -> 0.0861992613663`,
+    `Omega 1.78906630065 -> 0.150523736407`
+  - `alpha=5`: `Q 0.803200274026 -> 0.0839386386686`,
+    `Omega 1.18620554835 -> 0.130108058231`
+  - `alpha=20`: `Q 0.650150058439 -> 0.0776152515988`,
+    `Omega 0.723452888577 -> 0.114163133492`
+- Saved Phase 6 outputs:
+  - `results/data/stage6_reversible_control_summary.csv`
+  - `results/data/stage6_threshold_stability_summary.csv`
+  - `results/data/stage6_finite_sample_errors.csv`
+  - `results/data/stage6_finite_sample_error_summary.csv`
+  - `results/data/stage6_nulls_and_sampling_data.npz`
+  - `results/data/stage6_nulls_and_sampling_metadata.json`
+  - `results/figures/stage6_reversible_control_heatmaps.png`
+  - `results/figures/stage6_reversible_control_heatmaps.pdf`
+  - `results/figures/stage6_threshold_stability_check.png`
+  - `results/figures/stage6_threshold_stability_check.pdf`
+  - `results/figures/stage6_finite_sample_errors.png`
+  - `results/figures/stage6_finite_sample_errors.pdf`
+- Verification passed:
+  `python -m unittest tests.test_stage6_nulls_and_sampling tests.test_stage5_overlap_analysis tests.test_stage2_ou_engine tests.test_stage1_three_node_check`
+- Phase 6 script passed:
+  `python scripts/stage6_nulls_and_sampling.py`
 
 ## Current blocker
-No technical blocker for the development-grid Phase 5 analysis. The full Phase 3 sweep has not been run and still requires a checkpoint before execution.
+No technical blocker for the development-grid Phase 6 controls. The full Phase 3 sweep has not been run and still requires a checkpoint before execution.
 
 ## Exact next action
-Wait for human review. Before running the full Phase 3 sweep, issue a checkpoint request with the development-sweep diagnostics and wait for explicit human go-ahead. Do not start Phase 6 unless the supervisor explicitly chooses to continue with dev-grid controls or approves the full-sweep path first.
+Wait for human review. Before running the full Phase 3 sweep, issue a checkpoint request with the development-sweep and control diagnostics and wait for explicit human go-ahead. Do not begin Phase 7 without explicit human approval.
 
 ## Supervisor notes
-The full Phase 3 sweep was not run. The Phase 4 figure set and Phase 5 overlap analysis are explicitly development-grid outputs produced at human request; both deviations are recorded in `DEVIATIONS.md`. The Phase 5 positive classification should be interpreted as dev-grid evidence only.
+The full Phase 3 sweep was not run. The Phase 4 figure set, Phase 5 overlap analysis, and Phase 6 controls are explicitly development-grid outputs produced at human request; these deviations are recorded in `DEVIATIONS.md`. The positive Phase 5 classification and Phase 6 controls should be interpreted as dev-grid evidence only.

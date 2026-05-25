@@ -1,0 +1,44 @@
+{
+  "phase": "Phase 6 nulls and finite-sample controls",
+  "uses_saved_dev_grid": true,
+  "model_or_metric_changed": false,
+  "reversible_control": {
+    "h": 0.25,
+    "criterion": "||Omega||_F < 1e-10",
+    "omega_fro": 3.913795364775038e-15
+  },
+  "threshold_grid": [
+    0.02,
+    0.04,
+    0.06,
+    0.08,
+    0.1
+  ],
+  "threshold_stability_source": "results/data/stage5_dev_overlap_by_threshold.csv",
+  "finite_sample": {
+    "dt": 0.01,
+    "burn_in_steps": 2000,
+    "sample_steps": [
+      2000,
+      10000,
+      50000
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "estimator": "sample covariance after burn-in, Q_hat=Sigma_hat^{-1}, Omega_hat=A+D Q_hat",
+    "criterion": "median relative Q and Omega errors at 50000 steps are lower than at 2000 steps for every alpha"
+  },
+  "outputs": {
+    "reversible_csv": "results/data/stage6_reversible_control_summary.csv",
+    "threshold_stability_csv": "results/data/stage6_threshold_stability_summary.csv",
+    "finite_sample_csv": "results/data/stage6_finite_sample_errors.csv",
+    "finite_sample_summary_csv": "results/data/stage6_finite_sample_error_summary.csv",
+    "source_npz": "results/data/stage6_nulls_and_sampling_data.npz",
+    "reversible_fig": "results/figures/stage6_reversible_control_heatmaps.png",
+    "threshold_fig": "results/figures/stage6_threshold_stability_check.png",
+    "finite_sample_fig": "results/figures/stage6_finite_sample_errors.png"
+  }
+}

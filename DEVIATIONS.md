@@ -56,3 +56,25 @@ It should not be presented as full-sweep evidence until the full Phase 3 sweep a
 any regenerated final figures/analyses are approved and completed.
 
 **Approved by human?** yes
+
+## 2026-05-25 — Phase 6 — Development-sweep nulls and sampling controls
+
+**Deviation:**
+
+Phase 6 null, threshold-stability, and finite-sample controls were performed using
+the saved Phase 3 development sweep only (`n=8`, `g=1.0`, `alpha={1,5,20}`),
+before running the full Phase 3 sweep.
+
+**Why it was necessary for scientific validity:**
+
+The human explicitly requested Phase 6 on the existing development-grid outputs
+with fixed checkpoint-approved finite-sample settings. The reversible control and
+finite-sample settings were fixed before execution, and the threshold grid and
+Phase 5 overlap outputs were reused unchanged.
+
+**What downstream interpretation it affects:**
+
+The null and finite-sample checks validate the development-grid pipeline only.
+They do not replace full-sweep controls if the full Phase 3 sweep is later run.
+
+**Approved by human?** yes

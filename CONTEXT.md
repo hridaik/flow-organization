@@ -93,6 +93,45 @@ Do not generalize this classification beyond the dev grid without checkpointed
 full-sweep analysis. If the supervisor wants the paper-level Phase 5 claim, rerun
 the same Phase 5 code on approved full-sweep outputs after the full sweep exists.
 
+## 2026-05-25 — Phase 6 — Development-grid controls
+
+**Expectation:**
+
+For the reversible symmetric OU control with `D=I`, a technically informed reader
+expects `Q=-A_rev` and `Omega=A_rev+Q=0` up to numerical precision. For finite
+samples, the predeclared Euler-Maruyama estimator should show lower median
+relative errors at the longest sample length than at the shortest one.
+
+**Observed result:**
+
+The reversible control used `h=0.25` and produced
+`||Omega||_F = 3.913795364775038e-15`, with `||Q + A_rev||_F` equal to the same
+scale. Threshold-overlap differences between `alpha=20` and `alpha=1` were
+positive at all saved thresholds: `[0.125, 0.125, 0.125, 0.125, 0.125]`.
+Finite-sample median relative `Q` errors improved from 2000 to 50000 samples for
+all dev-grid alphas: `1.0245 -> 0.0862`, `0.8032 -> 0.0839`, and
+`0.6502 -> 0.0776`. Median relative `Omega` errors also improved:
+`1.7891 -> 0.1505`, `1.1862 -> 0.1301`, and `0.7235 -> 0.1142`.
+
+**Gap or surprise:**
+
+There was no reversible/null failure and no finite-sample instability under the
+checkpoint-approved settings. The main limitation is that the controls are still
+development-grid controls, not full-sweep controls.
+
+**Interpretation:**
+
+The reversible control rules out a generic implementation artifact in
+`Omega=A+DQ`: the symmetric reversible model correctly has near-zero current
+Jacobian. The finite-sample results support robustness of the analytic
+development-grid quantities under the fixed estimator and settings.
+
+**Implication for next step:**
+
+Do not treat these as full-sweep controls. If a full Phase 3 sweep is approved,
+the same Phase 6 control logic should be rerun or extended only after another
+checkpoint.
+
 Use this format when needed:
 
 ## YYYY-MM-DD — Phase N — Topic
