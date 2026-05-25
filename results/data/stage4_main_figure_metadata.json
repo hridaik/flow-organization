@@ -1,0 +1,47 @@
+{
+  "phase": "Phase 4 main figure from Phase 3 development sweep",
+  "source_arrays": "results/data/stage3_dev_sweep_arrays.npz",
+  "source_summary": "results/data/stage3_dev_sweep_summary.csv",
+  "source_edge_counts": "results/data/stage3_dev_sweep_edge_counts.csv",
+  "model_or_grid_changed": false,
+  "grid": {
+    "n": [
+      8
+    ],
+    "g": [
+      1.0
+    ],
+    "alpha": [
+      1.0,
+      5.0,
+      20.0
+    ]
+  },
+  "threshold_grid": [
+    0.02,
+    0.04,
+    0.06,
+    0.08,
+    0.1
+  ],
+  "selected_graph_threshold": 0.06,
+  "selected_graph_threshold_rule": "middle value of the pre-existing threshold grid",
+  "color_scales": {
+    "Omega": {
+      "scale": "symmetric about zero",
+      "limit": 3.129906331290195
+    },
+    "R": {
+      "scale": "symmetric about zero",
+      "limit": 0.6936427807869024
+    }
+  },
+  "outputs": {
+    "main_png": "results/figures/main_figure_phase4_dev.png",
+    "main_pdf": "results/figures/main_figure_phase4_dev.pdf",
+    "threshold_stability_png": "results/figures/main_figure_threshold_stability_phase4_dev.png",
+    "threshold_stability_pdf": "results/figures/main_figure_threshold_stability_phase4_dev.pdf",
+    "caption": "results/figures/main_figure_caption.md",
+    "source_npz": "results/data/stage4_main_figure_data.npz"
+  }
+}

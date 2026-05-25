@@ -1,7 +1,7 @@
 # PROGRESS.md
 
 ## Current phase
-Phase 3 — Development sweep complete. Full sweep not run; checkpoint required before full sweep.
+Phase 4 — Development-grid main figure set complete. Full sweep not run; checkpoint required before full sweep.
 
 ## What has passed
 - Phase 0 scaffold remains complete.
@@ -44,12 +44,30 @@ Phase 3 — Development sweep complete. Full sweep not run; checkpoint required 
     Lyapunov residual `0.000e+00`, Sigma min eigenvalue `0.526101835738`
 - Continuous metrics changed across alpha in the development sweep.
 - A support was checked unchanged across alpha.
+- Built the Phase 4 development-grid main figure set from saved Phase 3 outputs only.
+- Saved Phase 4 outputs:
+  - `results/figures/main_figure_phase4_dev.png`
+  - `results/figures/main_figure_phase4_dev.pdf`
+  - `results/figures/main_figure_threshold_stability_phase4_dev.png`
+  - `results/figures/main_figure_threshold_stability_phase4_dev.pdf`
+  - `results/figures/main_figure_caption.md`
+  - `results/data/stage4_main_figure_data.npz`
+  - `results/data/stage4_main_figure_metadata.json`
+- Phase 4 figure choices:
+  - No model, grid, threshold-grid, or saved simulation outputs changed.
+  - Graph panel uses `tau=0.06`, the middle value of the existing threshold grid.
+  - `Omega` heatmaps use a fixed symmetric color scale with limit `3.129906331290195`.
+  - `R` heatmaps use a fixed symmetric color scale with limit `0.6936427807869024`.
+- Verified Phase 4 script:
+  `python scripts/stage4_main_figure.py`
+- Regression tests passed:
+  `python -m unittest tests.test_stage2_ou_engine tests.test_stage1_three_node_check`
 
 ## Current blocker
-No technical blocker for the Phase 3 development sweep. `pytest` is not installed in the current environment, so tests were run with the standard-library `unittest` runner.
+No technical blocker for the development-grid Phase 4 figure set. The full Phase 3 sweep has not been run and still requires a checkpoint before execution.
 
 ## Exact next action
-Before running the full Phase 3 sweep, issue a checkpoint request with the development-sweep diagnostics and wait for explicit human go-ahead.
+Wait for human review. Before running the full Phase 3 sweep, issue a checkpoint request with the development-sweep diagnostics and wait for explicit human go-ahead. Do not start Phase 5 until the supervisor decides whether the development-grid figure is sufficient or whether a full-sweep figure is required.
 
 ## Supervisor notes
-The full Phase 3 sweep was not run. The thresholded edge count output is recorded as a diagnostic only; the current evidence is the continuous metrics `S_stat` and `S_cur`. Thresholded nonlocal edge counts are defined in metadata as unique unordered pairs with `|i-j|>1` and `|R_ij|>tau`.
+The full Phase 3 sweep was not run. The Phase 4 figure set is explicitly a development-grid figure produced at human request; this deviation is recorded in `DEVIATIONS.md`. The thresholded graph panel is secondary to the continuous metrics `S_stat` and `S_cur`. Thresholded nonlocal edge counts are defined in metadata as unique unordered pairs with `|i-j|>1` and `|R_ij|>tau`.
