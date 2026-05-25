@@ -1,0 +1,32 @@
+{
+  "phase": "Phase 3 development sweep",
+  "grid": {
+    "n": [
+      8
+    ],
+    "g": [
+      1.0
+    ],
+    "alpha": [
+      1.0,
+      5.0,
+      20.0
+    ]
+  },
+  "thresholds": [
+    0.02,
+    0.04,
+    0.06,
+    0.08,
+    0.1
+  ],
+  "thresholded_edge_count_definition": "unique unordered pairs with |i-j|>1 and |R_ij|>tau",
+  "full_sweep_run": false,
+  "outputs": {
+    "summary_csv": "results/data/stage3_dev_sweep_summary.csv",
+    "edge_counts_csv": "results/data/stage3_dev_sweep_edge_counts.csv",
+    "arrays_npz": "results/data/stage3_dev_sweep_arrays.npz",
+    "plot_png": "results/figures/stage3_dev_continuous_metrics.png",
+    "plot_pdf": "results/figures/stage3_dev_continuous_metrics.pdf"
+  }
+}
