@@ -1,29 +1,37 @@
 # PROGRESS.md
 
 ## Current phase
-Phase 1 — Three-node analytic check complete. Awaiting human go-ahead for Phase 2.
+Phase 2 — OU cascade engine complete. Awaiting human go-ahead for Phase 3.
 
 ## What has passed
 - Phase 0 scaffold remains complete.
-- Implemented the Phase 1 three-node analytic OU check using the fixed matrices from `task.md`:
-  `A=[[-1,1,0],[0,-1,1],[0,0,-1]]` and `D=I`.
-- Added tests in `tests/test_stage1_three_node_check.py`.
-- Unit tests passed:
+- Phase 1 three-node analytic check remains passing:
   `python -m unittest tests.test_stage1_three_node_check`
-- Direct script execution from the repo root passed:
-  `python scripts/stage1_three_node_check.py`
-- Key diagnostics from direct script execution:
+- Implemented Phase 2 reusable OU cascade engine functions:
+  `make_feedforward_A`, `make_drive_D`, `stationary_covariance`, `precision`,
+  `current_jacobian`, `partial_correlation`, `nonlocal_mask`, `offlocal_norm`,
+  and `summary_metrics`.
+- Added tests in `tests/test_stage2_ou_engine.py`.
+- Phase 2 unit tests passed:
+  `python -m unittest tests.test_stage2_ou_engine`
+- Ran only the approved Phase 2 diagnostic:
+  `python scripts/stage2_ou_engine.py`
+- Key diagnostics for `n=8`, `g=1.0`, `alpha=1.0`:
+  - A support nonzeros: `15`
   - Lyapunov residual Frobenius norm: `0.000e+00`
-  - Sigma min eigenvalue: `0.596311466432`
-  - Q symmetry residual Frobenius norm: `7.850e-17`
-  - `Q[0,2] = 0.0366972477064 = 4/109`
-  - `Omega[0,2] = 0.0366972477064 = 4/109`
+  - Sigma min eigenvalue: `0.516450260746`
+  - Q symmetry residual Frobenius norm: `3.542e-16`
+  - R symmetry residual Frobenius norm: `3.520e-16`
+  - Omega identity residual Frobenius norm: `0.000e+00`
+  - Nonlocal ordered pairs: `42`
+  - `S_stat = 0.0715970257287`
+  - `S_cur = 0.0717906311866`
 
 ## Current blocker
-No technical blocker for Phase 1. `pytest` is not installed in the current environment, so Phase 1 tests were run with the standard-library `unittest` runner.
+No technical blocker for Phase 2. `pytest` is not installed in the current environment, so tests were run with the standard-library `unittest` runner.
 
 ## Exact next action
-Wait for explicit human go-ahead to begin Phase 2 — the OU cascade engine.
+Wait for explicit human go-ahead to begin Phase 3 — the smallest development sweep specified in `task.md`.
 
 ## Supervisor notes
-The only post-diagnostic fix was an import-path bootstrap in `scripts/stage1_three_node_check.py` so direct script execution from the repo root can import `src`. No scientific behavior changed: the Lyapunov setup, matrix definitions, tests, and numerical tolerances were not changed. Do not start parameter sweeps until Phase 2 passes.
+No parameter sweep was run in Phase 2. The cascade engine diagnostic used only `n=8`, `g=1.0`, `alpha=1.0`, as approved. Do not run the full Phase 3 sweep without checkpoint approval.
